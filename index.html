@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IELTS Writing Lab</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans','Segoe UI',sans-serif;background:#F7F8FA;color:#1A1A2E;min-height:100vh}
@@ -267,13 +267,22 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
 .ex-prompt-text{font-size:15px;line-height:1.85;color:#1F2937}
 .exam-right{background:#fff}
 .ex-essay-area{background:#fff}
-.ex-essay-area textarea{font-family:Arial,'Helvetica Neue',sans-serif;font-size:16px;line-height:1.8;color:#111827;padding:24px 30px;background-image:linear-gradient(90deg,transparent 0 22px,#FBEAEA 22px 23px,transparent 23px)}
+.ex-essay-area textarea{font-family:'Lora',Georgia,serif;font-size:16px;line-height:1.8;color:#111827;padding:24px 30px;background-image:linear-gradient(90deg,transparent 0 22px,#FBEAEA 22px 23px,transparent 23px)}
 .ex-bottom-bar{background:#F7F8FA;border-top:1px solid var(--line);height:38px}
 .ex-bottom-bar span{font-family:var(--mono);font-size:11.5px!important;letter-spacing:.3px}
 .bg-b{background:#EEF1F5;color:var(--ink2)}
 .bg-g{background:#DCFCE7;color:var(--ok)}
 .bg-r{background:#FDECEC;color:#C53030}
 #wcBg,#wcBgSingle{font-family:var(--mono);font-size:11.5px}
+
+/* Con trỏ mượt khi gõ (chỉ máy tính có chuột) */
+.ex-essay-area{position:relative}
+.ex-essay-area.sc-on textarea{caret-color:transparent}
+.scaret{position:absolute;left:0;top:0;width:2px;background:#111827;border-radius:1px;pointer-events:none;z-index:2;visibility:hidden;will-change:transform;transition:transform .1s cubic-bezier(.25,.8,.35,1)}
+.scaret.nt{transition:none}
+.scaret.blink{animation:scb 1.1s ease-in-out infinite}
+@keyframes scb{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+.scaret-mir{position:absolute;top:0;left:-9999px;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;overflow:hidden;box-sizing:border-box;border:0}
 
 /* Warning overlay */
 .wo{background:rgba(220,30,45,.97);background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 22px,transparent 22px 44px)}
@@ -1317,10 +1326,11 @@ function tick(){
   if(S.tl<=0)doSubmit();
 }
 
-/* Nhắc giờ khi còn 10, 5 và 1 phút */
+/* Nhắc giờ: Jenny đã bỏ hết (10, 5 và 1 phút). Muốn bật lại thì thêm mốc vào danh sách dưới,
+   ví dụ [60,'1 minute left. Finish your last sentence!'] */
 var toastTimer=null;
 function timeAlerts(){
-  [[600,'10 minutes left'],[300,'5 minutes left'],[60,'1 minute left. Finish your last sentence!']].forEach(function(a){
+  [].forEach(function(a){
     if(S.tl<=a[0]&&S.total>a[0]+30&&!timeAlertsShown[a[0]]){
       timeAlertsShown[a[0]]=true;
       /* vào lại trang khi đã qua mốc thì chỉ nhắc mốc gần nhất */
@@ -1417,6 +1427,59 @@ function guardTA(ta){
 guardTA($('essayTA'));guardTA($('essayTA2'));
 /* Đồng bộ độ dài ban đầu khi bài được đổ vào bằng code (bắt đầu thi, khôi phục, đổi tab) */
 function syncLens(){$('essayTA')._len=$('essayTA').value.length;$('essayTA2')._len=$('essayTA2').value.length}
+
+/* ═══ CON TRỎ MƯỢT KHI GÕ (kiểu Word) ═══
+   Ẩn con trỏ gốc, vẽ một con trỏ riêng trượt êm tới vị trí mới.
+   Chỉ bật trên máy có chuột; điện thoại/tablet giữ con trỏ gốc. */
+(function(){
+  try{
+    if(!window.matchMedia||!matchMedia('(pointer:fine)').matches)return;
+    var area=document.querySelector('.ex-essay-area');if(!area)return;
+    var car=document.createElement('div');car.className='scaret';area.appendChild(car);
+    var mir=document.createElement('div');mir.className='scaret-mir';document.body.appendChild(mir);
+    var PROPS=['fontFamily','fontSize','fontWeight','fontStyle','letterSpacing','lineHeight','paddingTop','paddingRight','paddingBottom','paddingLeft','textIndent','textTransform','wordSpacing','tabSize'];
+    var raf=0,shown=false,lastY=null,blinkT=null;
+    function cur(){var a=document.activeElement;return(a&&(a.id==='essayTA'||a.id==='essayTA2'))?a:null}
+    function hide(){car.style.visibility='hidden';shown=false}
+    function place(){
+      raf=0;
+      var ta=cur();
+      if(!ta||ta.selectionStart!==ta.selectionEnd){hide();return}
+      var cs=getComputedStyle(ta);
+      for(var i=0;i<PROPS.length;i++)mir.style[PROPS[i]]=cs[PROPS[i]];
+      mir.style.width=ta.clientWidth+'px';
+      var pos=ta.selectionEnd,v=ta.value;
+      mir.textContent=v.substring(0,pos);
+      var sp=document.createElement('span');sp.textContent=v.substring(pos)||'.';mir.appendChild(sp);
+      var r=sp.getClientRects()[0],m=mir.getBoundingClientRect();if(!r){hide();return}
+      var fs=parseFloat(cs.fontSize)||16,h=Math.round(fs*1.3);
+      var x=ta.offsetLeft+(r.left-m.left)-ta.scrollLeft;
+      var y=ta.offsetTop+(r.top-m.top)+r.height/2-h/2-ta.scrollTop;
+      if(y<ta.offsetTop-2||y+h>ta.offsetTop+ta.clientHeight+2){hide();return}
+      /* mới hiện lại hoặc xuống dòng: nhảy thẳng, không trượt chéo */
+      var jump=!shown||lastY===null||Math.abs(y-lastY)>1;
+      if(jump)car.classList.add('nt');
+      car.style.height=h+'px';
+      car.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+      car.style.visibility='visible';shown=true;lastY=y;
+      if(jump){void car.offsetWidth;car.classList.remove('nt')}
+      /* đang gõ thì con trỏ đứng sáng, dừng tay mới nhấp nháy */
+      car.classList.remove('blink');
+      clearTimeout(blinkT);blinkT=setTimeout(function(){car.classList.add('blink')},550);
+    }
+    function q(){if(!raf)raf=requestAnimationFrame(place)}
+    ['essayTA','essayTA2'].forEach(function(id){
+      var ta=$(id);
+      ['input','keydown','keyup','mousedown','mouseup','scroll','focus','select'].forEach(function(ev){ta.addEventListener(ev,q)});
+      ta.addEventListener('blur',function(){setTimeout(q,0)});
+      if(window.ResizeObserver)new ResizeObserver(q).observe(ta);
+    });
+    document.addEventListener('selectionchange',q);
+    window.addEventListener('resize',q);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(q);
+    area.classList.add('sc-on');
+  }catch(e){var a=document.querySelector('.ex-essay-area');if(a)a.classList.remove('sc-on')}
+})();
 
 /* ═══ HỎI LẠI TRƯỚC KHI NỘP ═══ */
 function askSubmit(){
