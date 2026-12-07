@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IELTS Writing Lab</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans','Segoe UI',sans-serif;background:#F7F8FA;color:#1A1A2E;min-height:100vh}
@@ -196,19 +196,150 @@ textarea{width:100%;border:2px solid #E0E4EA;border-radius:10px;padding:14px 16p
 .extab:hover{color:#1B2A4A}
 .ftc{display:none}.ftc.on{display:block}
 .fta{display:none}.fta.on{display:flex}
+
+/* ══════════════════════════════════════════
+   LAB THEME (giao diện mới, ghi đè lên style cũ)
+   ══════════════════════════════════════════ */
+:root{--ink:#0E1B2E;--ink2:#1B2A4A;--paper:#F3F5F8;--line:#E2E6EC;--muted:#7A8496;--acc:#E5484D;--acc2:#F59E0B;--ok:#15803D;--mono:'JetBrains Mono','SF Mono','Consolas',monospace}
+body{background-color:var(--paper);background-image:linear-gradient(rgba(14,27,46,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(14,27,46,.045) 1px,transparent 1px);background-size:28px 28px}
+::selection{background:#FDE68A;color:#0E1B2E}
+input:focus,textarea:focus,select:focus{border-color:var(--ink)!important;outline:none;box-shadow:0 0 0 3px rgba(14,27,46,.08)}
+select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237A8496' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+
+/* Header */
+.hdr{background:var(--ink);padding:0 20px;height:56px;box-shadow:none;border-bottom:1px solid rgba(255,255,255,.06)}
+.hdr-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#E5484D,#F59E0B);box-shadow:0 2px 10px rgba(229,72,77,.35)}
+.hdr-icon svg{width:18px;height:18px}
+.hdr-t{font-size:15px;font-weight:800;letter-spacing:-.2px}
+.hdr-t em{font-style:normal;color:#F8B4B6;font-weight:700}
+.hdr-s{font-family:var(--mono);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;opacity:.55;margin-top:2px}
+.td{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 16px}
+.td svg{width:15px;height:15px;opacity:.7}
+.tt{font-family:var(--mono);font-size:19px;letter-spacing:.5px}
+.tbar{height:3px;background:#D9DEE5}
+.bg-v{background:#E5484D;color:#fff;border:none;font-weight:800;font-size:12.5px;letter-spacing:.3px;padding:6px 12px;border-radius:999px;text-transform:uppercase;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:vpulse 1.6s infinite}
+.bg-v.flash{animation:vflash .5s 3,vpulse 1.6s 1.5s infinite}
+@keyframes vpulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.65)}70%{box-shadow:0 0 0 10px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+@keyframes vflash{0%,100%{background:#E5484D}50%{background:#FF0A1A;transform:scale(1.08)}}
+.vi-l,.vi-p{background:#FDECEC;color:#C81E2B;font-weight:700;border-left:3px solid #E5484D}
+#rV{font-size:30px}
+.bg svg,.ic{width:13px;height:13px;flex-shrink:0}
+
+/* Cards & entry */
+.p0-card,.ecard{border-radius:18px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(14,27,46,.04),0 12px 40px rgba(14,27,46,.08);position:relative;overflow:hidden}
+.p0-card::before,.ecard::before{content:'';position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#0E1B2E 0 60%,#E5484D 60% 85%,#F59E0B 85%)}
+.lab-tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--acc);background:#FDECEC;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.p0-card h2,.ecard h2{color:var(--ink);letter-spacing:-.4px}
+.stit{font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;color:var(--muted)}
+.dv-btn{border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.dv-btn:hover{border-color:var(--ink);background:#fff;box-shadow:0 8px 24px rgba(14,27,46,.1)}
+.dv-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:14px;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.dv-icon svg{width:26px;height:26px}
+.dv-btn:hover .dv-icon{background:var(--ink);color:#fff}
+.dv-btn b{color:var(--ink)}
+.rules{background:#F7F8FA;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:22px}
+.rules-t{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+.rules ol{list-style:none;counter-reset:r;display:grid;gap:7px}
+.rules li{counter-increment:r;display:flex;gap:10px;font-size:13px;color:#4A5568;line-height:1.5}
+.rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:11px;font-weight:700;color:var(--acc);padding-top:2px}
+.tb{border:1.5px solid var(--line);border-radius:12px}
+.tb.on{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
+.tb span{font-family:var(--mono);font-size:11px}
+.uz{border:1.5px dashed #C9D0DA;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-p{background:var(--ink)}
+.btn-d{background:var(--acc)}
+.btn-ok{background:var(--ok)}
+.btn-s{background:#fff;border:1px solid var(--line)}
+
+/* Exam */
+.exam-split{height:calc(100vh - 59px)}
+.exam-left{border-right:none}
+.exam-divider{width:5px;background:#D5DBE3}
+.exam-divider:hover{background:var(--ink)}
+.exam-divider::after{color:#7A8496}
+.ex-panel-hdr{background:#fff;border-bottom:1px solid var(--line);height:44px}
+.ex-panel-title{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.ex-panel-title::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--acc)}
+.extabs{background:#fff;border-bottom:1px solid var(--line);height:44px}
+.extab{font-family:var(--mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;height:44px}
+.extab.on{color:var(--ink);border-bottom-color:var(--acc)}
+.ex-prompt-area{padding:24px 26px}
+.ex-prompt-text{font-size:15px;line-height:1.85;color:#1F2937}
+.exam-right{background:#fff}
+.ex-essay-area{background:#fff}
+.ex-essay-area textarea{font-family:Arial,'Helvetica Neue',sans-serif;font-size:16px;line-height:1.8;color:#111827;padding:24px 30px;background-image:linear-gradient(90deg,transparent 0 22px,#FBEAEA 22px 23px,transparent 23px)}
+.ex-bottom-bar{background:#F7F8FA;border-top:1px solid var(--line);height:38px}
+.ex-bottom-bar span{font-family:var(--mono);font-size:11.5px!important;letter-spacing:.3px}
+.bg-b{background:#EEF1F5;color:var(--ink2)}
+.bg-g{background:#DCFCE7;color:var(--ok)}
+.bg-r{background:#FDECEC;color:#C53030}
+#wcBg,#wcBgSingle{font-family:var(--mono);font-size:11.5px}
+
+/* Warning overlay */
+.wo{background:rgba(220,30,45,.97);background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 22px,transparent 22px 44px)}
+.wo-ic{width:84px;height:84px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:#DC1E2D;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:wpulse 1.2s infinite}
+.wo-ic svg{width:44px;height:44px}
+@keyframes wpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 22px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.wo > div:nth-child(2){font-size:40px!important;letter-spacing:2px!important}
+.wc{background:#7F1019;font-family:var(--mono);font-size:18px;letter-spacing:1px;border:2px solid rgba(255,255,255,.35)}
+
+/* Toast nhắc giờ */
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:500;background:var(--ink);color:#fff;border-radius:12px;padding:12px 20px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 12px 32px rgba(14,27,46,.3);border-left:4px solid var(--acc2);animation:tin .25s}
+.toast.hot{border-left-color:var(--acc)}
+.toast b{font-family:var(--mono)}
+@keyframes tin{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* Hộp xác nhận nộp bài */
+.cm{position:fixed;inset:0;background:rgba(14,27,46,.55);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;animation:fi .15s}
+.cm-box{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.cm-box h3{font-size:19px;color:var(--ink);margin-bottom:6px}
+.cm-box p{font-size:13.5px;color:#4A5568;line-height:1.6;margin-bottom:14px}
+.cm-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.cm-stat{background:#F7F8FA;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cm-stat b{display:block;font-family:var(--mono);font-size:18px;color:var(--ink)}
+.cm-stat span{font-family:var(--mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.cm-btns{display:flex;gap:10px;justify-content:flex-end}
+
+/* Report */
+.card{border-radius:16px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(14,27,46,.04)}
+.sv{font-family:var(--mono);font-size:24px}
+#rN{font-family:'DM Sans',sans-serif;font-size:17px;line-height:1.3}
+.card-r{border-left:4px solid var(--acc)}
+.recovery-banner{border-radius:12px;text-align:left}
+.recovery-banner .btn-group{justify-content:flex-start}
+@media(max-width:800px){.exam-split{height:auto}.hdr{height:auto;min-height:56px;padding:8px 12px;flex-wrap:wrap;gap:8px}.hdr-r{gap:8px;flex-wrap:wrap}.toast{top:auto;bottom:20px}}
 </style>
 </head>
 <body>
 
 <!-- WARNING -->
 <div id="warnOL" class="wo hidden" onclick="D('warnOL',0)">
-  <div style="font-size:64px;margin-bottom:16px">⚠️</div>
-  <div style="font-size:28px;font-weight:800;margin-bottom:8px">WARNING</div>
-  <div style="font-size:16px;opacity:.9;margin-bottom:24px;text-align:center;max-width:400px">
+  <div class="wo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+  <div style="font-size:28px;font-weight:800;margin-bottom:8px;letter-spacing:-.3px">WARNING</div>
+  <div id="warnMsg" style="font-size:19px;font-weight:600;opacity:.95;margin-bottom:24px;text-align:center;max-width:420px;line-height:1.6">
     You just left the exam page!<br>This has been recorded.
   </div>
   <div class="wc">Violation #<span id="warnN">0</span></div>
   <div style="margin-top:24px;font-size:14px;opacity:.7">Click anywhere to return</div>
+</div>
+
+<!-- TIME TOAST -->
+<div id="timeToast" class="toast hidden"></div>
+
+<!-- SUBMIT CONFIRM -->
+<div id="cmBox" class="cm hidden">
+  <div class="cm-box">
+    <h3>Submit your exam?</h3>
+    <p>Once submitted, you cannot edit your writing any more.</p>
+    <div class="cm-stats">
+      <div class="cm-stat"><b id="cmTime">00:00</b><span>Time left</span></div>
+      <div class="cm-stat"><b id="cmWords">0</b><span id="cmWordsL">Words</span></div>
+    </div>
+    <div class="cm-btns">
+      <button class="btn btn-s" onclick="closeSubmitBox()">Keep writing</button>
+      <button class="btn btn-d" onclick="closeSubmitBox();doSubmit()">Submit now</button>
+    </div>
+  </div>
 </div>
 
 <!-- ZOOM MODAL -->
@@ -221,17 +352,18 @@ textarea{width:100%;border:2px solid #E0E4EA;border-radius:10px;padding:14px 16p
 <div id="P0">
   <div class="hdr">
     <div class="hdr-logo">
-      <div class="hdr-icon">✎</div>
-      <div><div class="hdr-t">IELTS Writing Lab</div><div class="hdr-s">Exam Simulation</div></div>
+      <div class="hdr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.5 15h9"/></svg></div>
+      <div><div class="hdr-t">IELTS Writing <em>Lab</em></div><div class="hdr-s">Exam Simulation</div></div>
     </div>
   </div>
   <div class="p0-wrap">
     <div class="p0-card">
+      <div class="lab-tag">Writing Exam Room</div>
       <h2>Welcome!</h2>
       <div class="sub">Which device are you using?</div>
       <!-- Recovery banner (shown if saved session found) -->
       <div id="recoveryBanner" class="recovery-banner hidden">
-        <h3>📝 Unfinished exam found!</h3>
+        <h3>Unfinished exam found</h3>
         <p id="recoveryInfo">You have a saved session. Would you like to resume?</p>
         <div class="btn-group">
           <button class="btn btn-ok" onclick="recoverSession()" style="padding:10px 24px;font-size:14px">▶ Resume Exam</button>
@@ -240,12 +372,12 @@ textarea{width:100%;border:2px solid #E0E4EA;border-radius:10px;padding:14px 16p
       </div>
       <div class="dv-group" id="deviceGroup">
         <button class="dv-btn" onclick="pickDevice('pc')">
-          <div class="dv-icon">💻</div>
+          <div class="dv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></div>
           <b>PC / Laptop</b>
           <span>Split-screen with prompt on the left</span>
         </button>
         <button class="dv-btn" onclick="pickDevice('mobile')">
-          <div class="dv-icon">📱</div>
+          <div class="dv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div>
           <b>Mobile Phone</b>
           <span>Full-screen writing area only</span>
         </button>
@@ -258,20 +390,24 @@ textarea{width:100%;border:2px solid #E0E4EA;border-radius:10px;padding:14px 16p
 <div id="P1" class="hidden">
   <div class="hdr">
     <div class="hdr-logo">
-      <div class="hdr-icon">✎</div>
-      <div><div class="hdr-t">IELTS Writing Lab</div><div class="hdr-s">Exam Simulation</div></div>
+      <div class="hdr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.5 15h9"/></svg></div>
+      <div><div class="hdr-t">IELTS Writing <em>Lab</em></div><div class="hdr-s">Exam Simulation</div></div>
     </div>
   </div>
   <div class="entry">
     <div class="ecard">
+      <div style="text-align:center"><div class="lab-tag">Exam Setup</div></div>
       <h2>IELTS Writing Practice</h2>
       <div class="sub">Task 1, Task 2, or Full Test</div>
-      <div class="ebox">
-        <b>⚠ Before you start:</b><br>
-        • Switching tabs or opening other pages will be recorded<br>
-        • The exam auto-submits when time runs out<br>
-        • Your essay is auto-saved every 10 seconds<br>
-        • Your report will be downloaded and submitted automatically when you finish
+      <div class="rules">
+        <div class="rules-t">Exam rules</div>
+        <ol>
+          <li>Switching tabs, apps or windows is recorded as a violation.</li>
+          <li>Pasting text from outside the exam is blocked and recorded.</li>
+          <li>The clock keeps running even if you close or reload the page.</li>
+          <li>The exam auto-submits when time runs out. Your work is auto-saved every 5 seconds.</li>
+          <li>Your report is downloaded and sent to your teacher automatically when you finish.</li>
+        </ol>
       </div>
       <div style="margin-bottom:16px">
         <div class="stit">Class</div>
@@ -312,7 +448,7 @@ textarea{width:100%;border:2px solid #E0E4EA;border-radius:10px;padding:14px 16p
           spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
       </div>
       <div id="singleImgBox" style="margin-bottom:16px">
-        <div class="uz" id="uzBox" onclick="document.getElementById('inImg').click()">🖼 Upload prompt image (Task 1) — optional</div>
+        <div class="uz" id="uzBox" onclick="document.getElementById('inImg').click()">Upload prompt image (Task 1), optional</div>
         <input type="file" id="inImg" accept="image/*" style="display:none">
         <div id="ipBox" class="ip" style="display:none"></div>
         <div id="rmImg" style="display:none;margin-top:6px">
@@ -323,11 +459,11 @@ textarea{width:100%;border:2px solid #E0E4EA;border-radius:10px;padding:14px 16p
       <!-- Full Test: separate Task 1 + Task 2 -->
       <div id="fullPromptBox" style="display:none">
         <div style="margin-bottom:16px;padding:20px;background:#F8FAFB;border-radius:12px;border:1px solid #E0E4EA">
-          <div class="stit" style="color:#1B2A4A">📝 Task 1 Prompt</div>
+          <div class="stit" style="color:#1B2A4A">Task 1 Prompt</div>
           <textarea id="inPromptT1" rows="4" placeholder="Paste Task 1 prompt here..."
             spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
           <div style="margin-top:10px">
-            <div class="uz" id="uzBoxT1" onclick="document.getElementById('inImgT1').click()">🖼 Upload Task 1 image — optional</div>
+            <div class="uz" id="uzBoxT1" onclick="document.getElementById('inImgT1').click()">Upload Task 1 image, optional</div>
             <input type="file" id="inImgT1" accept="image/*" style="display:none">
             <div id="ipBoxT1" class="ip" style="display:none"></div>
             <div id="rmImgT1" style="display:none;margin-top:6px">
@@ -336,7 +472,7 @@ textarea{width:100%;border:2px solid #E0E4EA;border-radius:10px;padding:14px 16p
           </div>
         </div>
         <div style="margin-bottom:16px;padding:20px;background:#F8FAFB;border-radius:12px;border:1px solid #E0E4EA">
-          <div class="stit" style="color:#1B2A4A">📝 Task 2 Prompt</div>
+          <div class="stit" style="color:#1B2A4A">Task 2 Prompt</div>
           <textarea id="inPromptT2" rows="4" placeholder="Paste Task 2 prompt here..."
             spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
         </div>
@@ -352,14 +488,14 @@ textarea{width:100%;border:2px solid #E0E4EA;border-radius:10px;padding:14px 16p
 <div id="P2" class="hidden">
   <div class="hdr">
     <div class="hdr-logo">
-      <div class="hdr-icon">✎</div>
-      <div><div class="hdr-t">IELTS Writing Lab</div><div class="hdr-s" id="exSub">Task 1</div></div>
+      <div class="hdr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.5 15h9"/></svg></div>
+      <div><div class="hdr-t">IELTS Writing <em>Lab</em></div><div class="hdr-s" id="exSub">Task 1</div></div>
     </div>
     <div class="hdr-r">
       <span id="autoSaveInd" style="font-size:11px;opacity:.7;display:flex;align-items:center"><span class="autosave-dot saved"></span>Saved</span>
       <span id="vBdg" class="bg bg-v hidden">⚠ <span id="vCntH">0</span> violation(s)</span>
-      <div class="td"><span style="font-size:14px">⏱</span><span class="tt" id="clock">20:00</span></div>
-      <button class="btn btn-d" onclick="doSubmit()" style="padding:8px 18px;font-size:13px">Submit ■</button>
+      <div class="td"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span class="tt" id="clock">20:00</span></div>
+      <button class="btn btn-d" onclick="askSubmit()" style="padding:8px 18px;font-size:13px">Submit</button>
     </div>
   </div>
   <div class="tbar"><div class="tfill" id="tFill" style="width:100%;background:#2D6A4F"></div></div>
@@ -371,12 +507,12 @@ textarea{width:100%;border:2px solid #E0E4EA;border-radius:10px;padding:14px 16p
       <div class="extabs" id="pTabs">
         <button class="extab on" onclick="switchTab(1)" id="ptab1">Task 1</button>
         <button class="extab" onclick="switchTab(2)" id="ptab2">Task 2</button>
-        <span class="bg bg-b" style="margin-left:auto;margin-right:12px;font-size:11px">🔒 Locked</span>
+        <span class="bg bg-b" style="margin-left:auto;margin-right:12px;font-size:11px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Locked</span>
       </div>
       <!-- Single task header (Task 1/Task 2 only) -->
       <div class="ex-panel-hdr" id="exHdrSingle">
-        <div class="ex-panel-title" id="exLbl">📝 Prompt — Task 1</div>
-        <span class="bg bg-b" style="font-size:11px">🔒 Locked</span>
+        <div class="ex-panel-title" id="exLbl">Prompt · Task 1</div>
+        <span class="bg bg-b" style="font-size:11px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Locked</span>
       </div>
       <!-- Prompt: Task 1 -->
       <div class="ex-prompt-area ftc on" id="promptArea1">
@@ -411,7 +547,7 @@ textarea{width:100%;border:2px solid #E0E4EA;border-radius:10px;padding:14px 16p
       </div>
       <!-- Single task header (Task 1/Task 2 only) -->
       <div class="ex-panel-hdr" id="exEssHdrSingle">
-        <div class="ex-panel-title">✍ Your Essay</div>
+        <div class="ex-panel-title">Your Answer</div>
         <span class="bg" id="wcBgSingle">0 / 150 words</span>
       </div>
       <div class="ex-essay-area">
@@ -437,8 +573,8 @@ textarea{width:100%;border:2px solid #E0E4EA;border-radius:10px;padding:14px 16p
 <div id="P3" class="hidden">
   <div class="hdr">
     <div class="hdr-logo">
-      <div class="hdr-icon">✎</div>
-      <div><div class="hdr-t">IELTS Writing Lab</div><div class="hdr-s">Exam Report</div></div>
+      <div class="hdr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.5 15h9"/></svg></div>
+      <div><div class="hdr-t">IELTS Writing <em>Lab</em></div><div class="hdr-s">Exam Report</div></div>
     </div>
   </div>
   <div class="wrap">
@@ -453,11 +589,11 @@ textarea{width:100%;border:2px solid #E0E4EA;border-radius:10px;padding:14px 16p
       </div>
     </div>
     <div class="card card-r hidden" id="rVC">
-      <div class="stit" style="color:#E63946">⚠ Violation Details</div>
+      <div class="stit" style="color:#E63946">Violation Details</div>
       <div id="rVL" style="max-height:200px;overflow-y:auto"></div>
     </div>
     <div class="card">
-      <div class="stit">📊 Writing History</div>
+      <div class="stit">Writing History</div>
       <div id="rHTL" class="htl"></div>
     </div>
     <div class="card">
@@ -505,6 +641,8 @@ var SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbxu6_RneZrmqfrpbhxxH1V
 var TK={task1:{l:'Task 1',t:20,w:150,d:'Academic / General Training'},task2:{l:'Task 2',t:40,w:250,d:'Essay'},full:{l:'Full Test',t:60,w:150,d:'Task 1 + Task 2'}};
 var S={task:'task1',img:null,imgT1:null,name:'',cls:'',prompt:'',prompt2:'',essay:'',essay2:'',tl:0,total:0,run:false,t0:null,vio:[],snaps:[],ti:null,si:null,url:'',device:'pc'};
 var vioNum=0,lastLeaveTs=0,imgZoom=100,activeTab=1;
+/* Mới: mốc rời trang, cờ gửi khẩn, bộ nhớ copy nội bộ, cờ nhắc giờ */
+var leaveStart=0,emergencySent=false,internalClip='',allowPasteOnce=false,timeAlertsShown={};
 
 /* ═══ AUTOSAVE CONFIG ═══ */
 var AUTOSAVE_KEY='ielts_writing_lab_session';
@@ -631,6 +769,7 @@ function autosaveState(){
     essay:S.essay, essay2:S.essay2,
     tl:S.tl, total:S.total,
     t0:S.t0?S.t0.toISOString():null,
+    endAt:S.endAt||null,
     vioNum:vioNum, device:S.device,
     activeTab:activeTab,
     savedAt:new Date().toISOString()
@@ -645,12 +784,16 @@ function autosaveState(){
       essay:S.essay, essay2:S.essay2,
       tl:S.tl, total:S.total,
       t0:S.t0?S.t0.toISOString():null,
+      endAt:S.endAt||null,
       vio:S.vio, snaps:S.snaps,
       vioNum:vioNum, device:S.device,
       img:S.img, activeTab:activeTab,
       savedAt:new Date().toISOString()
     };
-    localStorage.setItem(AUTOSAVE_KEY,JSON.stringify(fullObj));
+    try{localStorage.setItem(AUTOSAVE_KEY,JSON.stringify(fullObj))}
+    catch(eq){ /* ảnh quá nặng vượt bộ nhớ: lưu lại không kèm ảnh để vẫn giữ đề + vi phạm */
+      fullObj.img=null;localStorage.setItem(AUTOSAVE_KEY,JSON.stringify(fullObj));
+    }
   }catch(e){}
 
   showAutosaveStatus('saved');
@@ -675,6 +818,18 @@ function getSavedSession(){
     var raw=persistGet('s');
     if(!raw)return null;
     var obj=JSON.parse(raw);
+    /* Cookie chỉ chứa bài viết; ghép thêm đề, ảnh, vi phạm, lịch sử viết từ localStorage nếu cùng phiên */
+    try{
+      var full=JSON.parse(localStorage.getItem(AUTOSAVE_KEY));
+      if(full&&full.t0&&full.t0===obj.t0){
+        var cNew=new Date(obj.savedAt||0).getTime(),fNew=new Date(full.savedAt||0).getTime();
+        var keep=fNew>=cNew?full:obj; /* bản lưu mới hơn quyết định bài viết + thời gian */
+        var merged={};
+        for(var k in full)merged[k]=full[k];
+        ['essay','essay2','tl','vioNum','activeTab','savedAt','endAt'].forEach(function(k){if(keep[k]!==undefined&&keep[k]!==null)merged[k]=keep[k]});
+        obj=merged;
+      }
+    }catch(e){}
     /* Check if this session was already submitted */
     var submitted=persistGetSmall(AUTOSAVE_SUBMITTED_KEY);
     if(submitted){
@@ -707,6 +862,14 @@ function stopAutosave(){
   if(autosaveInterval){clearInterval(autosaveInterval);autosaveInterval=null}
 }
 
+/* Giờ kết thúc thật của phiên đã lưu. Phiên lưu từ bản cũ (chưa có endAt) thì tính từ lúc lưu,
+   nên thời gian đóng tab vẫn bị trừ. */
+function savedEndAt(saved){
+  if(saved.endAt)return saved.endAt;
+  var at=saved.savedAt?new Date(saved.savedAt).getTime():Date.now();
+  return at+(saved.tl||0)*1000;
+}
+
 /* ═══ RECOVERY — check on page load ═══ */
 var recoveryChecked=false;
 function checkRecovery(){
@@ -717,7 +880,7 @@ function checkRecovery(){
   if(!saved||!saved.name||!saved.t0)return;
   recoveryChecked=true;
   /* Show recovery banner */
-  var info='Student: '+saved.cls+' — '+saved.name+' | '+TK[saved.task].l+' | Time left: '+fmt(saved.tl)+' | Words: '+wc(saved.essay||'');
+  var info='Student: '+saved.cls+' — '+saved.name+' | '+TK[saved.task].l+' | Time left: '+fmt(Math.max(0,Math.round((savedEndAt(saved)-Date.now())/1000)))+' | Words: '+wc(saved.essay||'');
   if(saved.task==='full')info+=' (T1) / '+wc(saved.essay2||'')+' (T2)';
   $('recoveryInfo').textContent=info;
   D('recoveryBanner',1);
@@ -739,10 +902,24 @@ function recoverSession(){
   activeTab=saved.activeTab||1;
   S.url=SUBMIT_URL;S.run=true;
 
+  /* Đồng hồ chạy theo giờ thật: thời gian đóng tab vẫn bị trừ */
+  S.endAt=savedEndAt(saved);
+  S.tl=Math.max(0,Math.round((S.endAt-Date.now())/1000));
+  emergencySent=false;alreadySubmitted=false;isSubmitting=false;
+  timeAlertsShown={};
+
+  /* Đóng / tải lại trang giữa giờ thi = 1 vi phạm, ghi cả thời gian vắng mặt */
+  var nowD=new Date();
+  var awaySec=saved.savedAt?Math.max(0,Math.round((nowD.getTime()-new Date(saved.savedAt).getTime())/1000)):0;
+  vioNum++;
+  S.vio.push({time:nowD,t:'left',n:vioNum,l:'Violation #'+vioNum+' — Page closed/reloaded, resumed at '+ts(nowD)+' (away ~'+fmt(awaySec)+')'});
+
 
   /* If time already expired, submit immediately */
   if(S.tl<=0){
     S.tl=0;
+    /* Đổ bài đã lưu vào ô viết trước khi nộp, nếu không doSubmit sẽ đọc ô trống và nộp bài rỗng */
+    $('essayTA').value=S.essay;$('essayTA2').value=S.essay2;
     D('P0',0);D('P2',1);
     document.body.style.background='#E8ECF0';
     doSubmit();
@@ -773,7 +950,7 @@ function recoverSession(){
     $('promptArea2').className='ex-prompt-area ftc'+(activeTab===2?' on':'');
   } else {
     $('pTabs').className='extabs';$('eTabs').className='extabs';
-    if(isMobile){$('exHdrSingle').style.display='none'}else{$('exHdrSingle').style.display='';$('exLbl').textContent='📝 Prompt — '+tk.l}
+    if(isMobile){$('exHdrSingle').style.display='none'}else{$('exHdrSingle').style.display='';$('exLbl').textContent='Prompt · '+tk.l}
     $('exEssHdrSingle').style.display='';
     $('exPrompt').textContent=S.prompt;
     $('essayTA').value=S.essay;$('essayTA').style.display='block';
@@ -787,11 +964,9 @@ function recoverSession(){
   }
 
   if(vioNum>0){D('vBdg',1);$('vCntH').textContent=vioNum}
-  /* Add a recovery violation note */
-  S.vio.push({time:new Date(),t:'returned',n:0,l:'Session recovered at '+ts(new Date())});
 
-  updClock();updWC();
-  S.ti=setInterval(function(){S.tl--;updClock();if(S.tl<=0)doSubmit()},1000);
+  updClock();updWC();syncLens();
+  S.ti=setInterval(tick,1000);
   S.si=setInterval(snap,30000);
   startAutosave();
   requestWakeLock();
@@ -802,6 +977,7 @@ function recoverSession(){
   setTimeout(function(){
     document.addEventListener('visibilitychange',onVis);
     window.addEventListener('blur',onBlur);
+    window.addEventListener('focus',markReturn);
   },1500);
   setTimeout(function(){(activeTab===1?$('essayTA'):$('essayTA2')).focus()},200);
 }
@@ -846,37 +1022,67 @@ function pickTask(t){
   }
   chk();
 }
-$('inImg').onchange=function(e){
-  var f=e.target.files[0];if(!f)return;
+/* Nạp ảnh đề từ file (chọn file, dán Ctrl+V, hoặc kéo thả). which = 'single' | 'T1' */
+var UZ_TXT={single:'Upload prompt image (Task 1): click, drag & drop, or press Ctrl+V to paste',T1:'Upload Task 1 image: click, drag & drop, or press Ctrl+V to paste'};
+function loadPromptImg(f,which){
+  if(!f||!/^image\//.test(f.type))return;
   var r=new FileReader();
   r.onload=function(ev){
-    S.img=ev.target.result;
-    $('uzBox').className='uz ok';$('uzBox').textContent='✅ Image uploaded — click to change';
-    $('ipBox').innerHTML='<img src="'+ev.target.result+'">';$('ipBox').style.display='block';
-    $('rmImg').style.display='block';chk();
+    var sfx=which==='T1'?'T1':'';
+    if(which==='T1')S.imgT1=ev.target.result;else S.img=ev.target.result;
+    $('uzBox'+sfx).className='uz ok';$('uzBox'+sfx).textContent='✅ Image added — click, drop or paste to change';
+    $('ipBox'+sfx).innerHTML='<img src="'+ev.target.result+'">';$('ipBox'+sfx).style.display='block';
+    $('rmImg'+sfx).style.display='block';chk();
   };
   r.readAsDataURL(f);
-};
+}
+$('inImg').onchange=function(e){loadPromptImg(e.target.files[0],'single')};
+$('inImgT1').onchange=function(e){loadPromptImg(e.target.files[0],'T1')};
 function clearImg(){
-  S.img=null;$('uzBox').className='uz';$('uzBox').textContent='🖼 Upload prompt image (Task 1) — optional';
+  S.img=null;$('uzBox').className='uz';$('uzBox').textContent=UZ_TXT.single;
   $('ipBox').style.display='none';$('rmImg').style.display='none';$('inImg').value='';chk();
 }
-
-$('inImgT1').onchange=function(e){
-  var f=e.target.files[0];if(!f)return;
-  var r=new FileReader();
-  r.onload=function(ev){
-    S.imgT1=ev.target.result;
-    $('uzBoxT1').className='uz ok';$('uzBoxT1').textContent='✅ Image uploaded — click to change';
-    $('ipBoxT1').innerHTML='<img src="'+ev.target.result+'">';$('ipBoxT1').style.display='block';
-    $('rmImgT1').style.display='block';chk();
-  };
-  r.readAsDataURL(f);
-};
 function clearImgT1(){
-  S.imgT1=null;$('uzBoxT1').className='uz';$('uzBoxT1').textContent='🖼 Upload Task 1 image — optional';
+  S.imgT1=null;$('uzBoxT1').className='uz';$('uzBoxT1').textContent=UZ_TXT.T1;
   $('ipBoxT1').style.display='none';$('rmImgT1').style.display='none';$('inImgT1').value='';chk();
 }
+$('uzBox').textContent=UZ_TXT.single;$('uzBoxT1').textContent=UZ_TXT.T1;
+
+/* Dán ảnh (Ctrl+V) ở bất kỳ đâu trên màn hình setup: ảnh chụp màn hình, "Copy image" trên web, ảnh copy từ Word/Zalo...
+   Chỉ khi đang ở màn hình setup, dùng máy tính, và dạng bài có ảnh (Task 1 hoặc Full Test). */
+function imgFromClipboard(e){
+  var items=(e.clipboardData&&e.clipboardData.items)||[];
+  for(var i=0;i<items.length;i++){
+    if(items[i].kind==='file'&&/^image\//.test(items[i].type))return items[i].getAsFile();
+  }
+  return null;
+}
+document.addEventListener('paste',function(e){
+  if($('P1').classList.contains('hidden')||S.device==='mobile'||S.task==='task2')return;
+  var f=imgFromClipboard(e);if(!f)return;
+  e.preventDefault();
+  loadPromptImg(f,S.task==='full'?'T1':'single');
+});
+/* Thả ảnh lệch ra ngoài ô ở màn hình setup: không để trình duyệt mở ảnh ra thay trang web */
+document.addEventListener('dragover',function(e){if(!$('P1').classList.contains('hidden'))e.preventDefault()});
+document.addEventListener('drop',function(e){
+  if($('P1').classList.contains('hidden'))return;
+  e.preventDefault();
+  if(S.device==='mobile'||S.task==='task2')return;
+  var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  loadPromptImg(f,S.task==='full'?'T1':'single');
+});
+/* Kéo thả ảnh vào ô tải ảnh */
+['uzBox','uzBoxT1'].forEach(function(id){
+  var z=$(id),which=id==='uzBoxT1'?'T1':'single';
+  z.addEventListener('dragover',function(e){e.preventDefault();z.style.borderColor='#0E1B2E';z.style.background='#F0F4F8'});
+  z.addEventListener('dragleave',function(){z.style.borderColor='';z.style.background=''});
+  z.addEventListener('drop',function(e){
+    e.preventDefault();e.stopPropagation();z.style.borderColor='';z.style.background='';
+    var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+    loadPromptImg(f,which);
+  });
+});
 
 function chk(){
   var ok=$('inClass').value&&$('inName').value.trim();
@@ -925,7 +1131,7 @@ function switchTab(n){
   $('essayTA2').style.display=n===2?'block':'none';
   if(n===1)$('essayTA').value=S.essay;
   if(n===2)$('essayTA2').value=S.essay2;
-  updWC();
+  updWC();syncLens();
   if(n===1)setTimeout(function(){$('essayTA').focus()},50);
   if(n===2)setTimeout(function(){$('essayTA2').focus()},50);
 }
@@ -1034,6 +1240,8 @@ function beginExam(mins){
   if(!confirm('Start '+tk.l+' exam?\nTime: '+mins+' minutes\n\nYou cannot go back after starting!'))return;
 
   S.t0=new Date();
+  S.endAt=S.t0.getTime()+S.total*1000; /* giờ kết thúc thật, không phụ thuộc tab có bị treo hay không */
+  emergencySent=false;timeAlertsShown={};
   S.run=true;
   D('P1',0);D('P2',1);
   document.body.style.background='#E8ECF0';
@@ -1066,7 +1274,7 @@ function beginExam(mins){
     $('eTabs').className='extabs';
     $('exHdrSingle').style.display='';
     $('exEssHdrSingle').style.display='';
-    $('exLbl').textContent='📝 Prompt — '+tk.l;
+    $('exLbl').textContent='Prompt · '+tk.l;
     $('exPrompt').textContent=S.prompt;
     $('essayTA').style.display='block';
     $('essayTA2').style.display='none';
@@ -1082,8 +1290,8 @@ function beginExam(mins){
     $('zoomLbl').textContent='100%';
   }
 
-  updClock();updWC();snap();
-  S.ti=setInterval(function(){S.tl--;updClock();if(S.tl<=0)doSubmit()},1000);
+  updClock();updWC();snap();syncLens();
+  S.ti=setInterval(tick,1000);
   S.si=setInterval(snap,30000);
   startAutosave(); /* ← Start autosave */
 
@@ -1094,31 +1302,133 @@ function beginExam(mins){
   setTimeout(function(){
     document.addEventListener('visibilitychange',onVis);
     window.addEventListener('blur',onBlur);
+    window.addEventListener('focus',markReturn);
   },1500);
 
   requestWakeLock();
 }
 
 /* ═══ MONITORING ═══ */
+/* Đồng hồ: tính lại từ giờ kết thúc mỗi lần chạy, nên tab bị treo / màn hình tắt vẫn trừ đúng giờ */
+function tick(){
+  if(!S.run)return;
+  S.tl=Math.max(0,Math.round(((S.endAt||Date.now())-Date.now())/1000));
+  updClock();timeAlerts();
+  if(S.tl<=0)doSubmit();
+}
+
+/* Nhắc giờ khi còn 10, 5 và 1 phút */
+var toastTimer=null;
+function timeAlerts(){
+  [[600,'10 minutes left'],[300,'5 minutes left'],[60,'1 minute left. Finish your last sentence!']].forEach(function(a){
+    if(S.tl<=a[0]&&S.total>a[0]+30&&!timeAlertsShown[a[0]]){
+      timeAlertsShown[a[0]]=true;
+      /* vào lại trang khi đã qua mốc thì chỉ nhắc mốc gần nhất */
+      if(S.tl<a[0]-30)return;
+      var t=$('timeToast');
+      t.className='toast'+(a[0]<=60?' hot':'');
+      t.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span>'+a[1]+'</span>';
+      if(toastTimer)clearTimeout(toastTimer);
+      toastTimer=setTimeout(function(){D('timeToast',0)},a[0]<=60?10000:6000);
+    }
+  });
+}
+
 function recordLeave(){
   var now=Date.now();
+  if(!leaveStart)leaveStart=now;
   if(now-lastLeaveTs<1000)return;
   lastLeaveTs=now;
   vioNum++;
   var n=new Date();
   S.vio.push({time:n,t:'left',n:vioNum,l:'Violation #'+vioNum+' — Left tab at '+ts(n)});
-  updVio();warn();
+  updVio();warn('You just left the exam page!<br>This has been recorded.');
+}
+/* Quay lại trang (đổi tab về hoặc Alt+Tab về): ghi giờ quay lại + rời đi bao lâu */
+function markReturn(){
+  if(!S.run||!leaveStart)return;
+  var n=new Date(),away=Math.round((n.getTime()-leaveStart)/1000);
+  leaveStart=0;
+  S.vio.push({time:n,t:'returned',n:0,l:'Returned at '+ts(n)+' (away '+fmt(away)+')'});
+  tick();
 }
 function onVis(){
   if(!S.run)return;
   if(document.hidden){recordLeave()}
   else{
-    S.vio.push({time:new Date(),t:'returned',n:0,l:'Returned at '+ts(new Date())});
+    markReturn();
     requestWakeLock(); /* re-acquire wake lock */
   }
 }
 function onBlur(){if(!S.run)return;recordLeave()}
-function warn(){$('warnN').textContent=vioNum;D('warnOL',1)}
+function warn(msg){
+  if(msg)$('warnMsg').innerHTML=msg;
+  $('warnN').textContent=vioNum;D('warnOL',1);
+}
+
+/* ═══ CHẶN DÁN CHỮ TỪ NGOÀI VÀO ═══
+   Cho phép copy/cut/paste trong chính bài viết (giống phòng thi máy tính thật).
+   Dán chữ lấy từ chỗ khác: chặn + ghi vi phạm. Thả (kéo) chữ vào: chặn.
+   Chữ nhảy vào một lúc quá nhiều (bàn phím điện thoại dán từ clipboard...): ghi vi phạm. */
+var BIG_INSERT=60;
+function normTxt(s){return(s||'').replace(/\s+/g,' ').trim()}
+function logPaste(msg){
+  vioNum++;
+  var n=new Date();
+  S.vio.push({time:n,t:'paste',n:vioNum,l:'Violation #'+vioNum+' — '+msg+' at '+ts(n)});
+  updVio();
+}
+function guardTA(ta){
+  ta._len=0;
+  function remember(){
+    var sel=ta.value.substring(ta.selectionStart,ta.selectionEnd);
+    if(sel)internalClip=sel;
+  }
+  ta.addEventListener('copy',remember);
+  ta.addEventListener('cut',remember);
+  ta.addEventListener('paste',function(e){
+    if(!S.run)return;
+    var txt='';
+    try{txt=(e.clipboardData||window.clipboardData).getData('text')}catch(er){}
+    if(txt&&internalClip&&normTxt(txt)===normTxt(internalClip)){
+      allowPasteOnce=true;setTimeout(function(){allowPasteOnce=false},300);return;
+    }
+    e.preventDefault();
+    logPaste('Paste blocked ('+(txt?txt.length:'?')+' chars)');
+    warn('Pasting text from outside the exam is not allowed.<br>This has been recorded.');
+  });
+  ta.addEventListener('drop',function(e){
+    if(!S.run)return;
+    e.preventDefault();
+    logPaste('Drag & drop text blocked');
+    warn('Dropping text into the exam is not allowed.<br>This has been recorded.');
+  });
+  ta.addEventListener('input',function(e){
+    var len=ta.value.length,delta=len-(ta._len||0);
+    ta._len=len;
+    if(!S.run)return;
+    var it=e.inputType||'';
+    if(allowPasteOnce){allowPasteOnce=false;return}
+    if(delta>BIG_INSERT&&it!=='historyUndo'&&it!=='historyRedo'){
+      logPaste('Large text insert (+'+delta+' chars at once)');
+    }
+  });
+}
+guardTA($('essayTA'));guardTA($('essayTA2'));
+/* Đồng bộ độ dài ban đầu khi bài được đổ vào bằng code (bắt đầu thi, khôi phục, đổi tab) */
+function syncLens(){$('essayTA')._len=$('essayTA').value.length;$('essayTA2')._len=$('essayTA2').value.length}
+
+/* ═══ HỎI LẠI TRƯỚC KHI NỘP ═══ */
+function askSubmit(){
+  if(!S.run)return;
+  var isFull=S.task==='full';
+  if(activeTab===1)S.essay=$('essayTA').value;else S.essay2=$('essayTA2').value;
+  $('cmTime').textContent=fmt(S.tl);
+  if(isFull){$('cmWords').textContent=wc(S.essay)+' / '+wc(S.essay2);$('cmWordsL').textContent='Words T1 / T2'}
+  else{$('cmWords').textContent=wc(S.essay);$('cmWordsL').textContent='Words (min '+TK[S.task].w+')'}
+  D('cmBox',1);
+}
+function closeSubmitBox(){D('cmBox',0)}
 function snap(){
   var ta1=$('essayTA'),ta2=$('essayTA2');
   if(ta1&&ta1.value)S.essay=ta1.value;
@@ -1151,7 +1461,12 @@ function updClock(){
   f.style.width=p+'%';f.style.background=t<=60?'#E63946':t<=300?'#F4A261':'#2D6A4F';
   $('timeBottom').textContent='Time remaining: '+fmt(t);
 }
-function updVio(){if(vioNum>0){D('vBdg',1);$('vCntH').textContent=vioNum}}
+function updVio(){
+  if(vioNum>0){
+    D('vBdg',1);$('vCntH').textContent=vioNum;
+    var b=$('vBdg');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');
+  }
+}
 
 /* ═══ SUBMIT ═══ */
 var isSubmitting=false; /* prevent double submit */
@@ -1173,6 +1488,8 @@ function doSubmit(){
   releaseWakeLock();
   document.removeEventListener('visibilitychange',onVis);
   window.removeEventListener('blur',onBlur);
+  window.removeEventListener('focus',markReturn);
+  D('cmBox',0);D('timeToast',0);D('warnOL',0);
   /* Mark as submitted so recovery won't re-trigger */
   try{persistSetSmall(AUTOSAVE_SUBMITTED_KEY,JSON.stringify({t0:S.t0?S.t0.toISOString():''}))}catch(e){}
   clearAutosave();
@@ -1184,56 +1501,60 @@ function doSubmit(){
    EMERGENCY SUBMIT — beforeunload / pagehide
    Submit data when browser/tab is closing
    ═══════════════════════════════════════════ */
+/* Gửi khẩn bài đang làm khi trang THẬT SỰ bị đóng.
+   Không dừng bài thi: nếu trang sống lại (Back, mở lại app...) HS làm tiếp bình thường,
+   giám sát + tự lưu + tự nộp vẫn chạy. Bản gửi khẩn được đánh dấu rõ trong báo cáo
+   để thầy cô biết đó không phải bản cuối. */
 function emergencySubmit(){
-  if(alreadySubmitted||!S.run)return;
-  alreadySubmitted=true;
-  /* Sync latest essay content while S.run is still true */
+  if(alreadySubmitted||!S.run||emergencySent)return;
+  emergencySent=true;
   var ta1=$('essayTA'),ta2=$('essayTA2');
   if(ta1)S.essay=ta1.value||S.essay;
   if(ta2)S.essay2=ta2.value||S.essay2;
   snap();
-
-  /* Save to cookie+localStorage */
   autosaveState();
 
-  /* Build payload while S.run is still true */
+  if(!S.url)return;
   var rd=rdata();
   rd.action='final';
+  rd.violationDetails='[AUTO-SENT WHEN THE PAGE WAS CLOSED at '+ts(new Date())+' — this may NOT be the final version. If there is a later report from this student, use that one.]\n'+rd.violationDetails;
   var payload=JSON.stringify(rd);
-
-  /* Now stop the exam */
-  S.run=false;
-
-  if(!S.url)return;
-
-  /* Primary: fetch with keepalive (survives page close, same as doSubmit) */
   try{
-    fetch(S.url,{method:'POST',mode:'no-cors',keepalive:true,
+    fetch(S.url,{method:'POST',mode:'no-cors',keepalive:payload.length<60000,
       headers:{'Content-Type':'text/plain'},body:payload});
   }catch(e){
-    /* Fallback: sendBeacon */
     try{navigator.sendBeacon(S.url,payload)}catch(e2){}
   }
 }
 
+/* beforeunload: chỉ lưu + hỏi lại, KHÔNG gửi bài và KHÔNG tắt bài thi.
+   (Bản cũ tắt bài thi ngay tại đây, HS bấm "Ở lại" là mất hết giám sát.) */
 window.addEventListener('beforeunload',function(e){
   if(S.run&&!alreadySubmitted){
-    emergencySubmit();
+    autosaveState();
     e.preventDefault();
     e.returnValue='Your exam is still in progress!';
     return e.returnValue;
   }
 });
 
-/* pagehide fires more reliably on mobile Safari */
-window.addEventListener('pagehide',function(e){
+/* pagehide: trang thật sự bị đóng / chuyển đi (đáng tin hơn trên Safari iOS) */
+window.addEventListener('pagehide',function(){
   if(S.run)emergencySubmit();
 });
 
-/* Also handle mobile "freeze" events where available */
+/* Trang sống lại từ bộ nhớ đệm (bấm Back, mở lại app): cho phép gửi khẩn lần sau, chỉnh lại đồng hồ */
+window.addEventListener('pageshow',function(e){
+  if(e.persisted&&S.run){emergencySent=false;markReturn();tick()}
+});
+
+/* Điện thoại "đóng băng" trang khi chạy nền lâu */
 if('onfreeze' in document){
   document.addEventListener('freeze',function(){
     if(S.run)emergencySubmit();
+  });
+  document.addEventListener('resume',function(){
+    if(S.run){emergencySent=false;tick()}
   });
 }
 
@@ -1410,8 +1731,37 @@ function submitToDrive(){
   driveRetryCount=0;
   var rd=rdata();
   rd.action='final';
-  driveData=JSON.stringify(rd);
-  attemptDriveSubmit();
+  /* Ảnh đề Task 1 (HS dùng máy tính): nén lại rồi gửi kèm để Apps Script chèn thẳng vào Google Doc.
+     Apps Script bản cũ không đọc trường imageData nên vẫn chạy như trước. */
+  $('subSt').innerHTML='<div class="ss ss-load">⏳ Preparing your report...</div>';
+  compressImg(S.img,function(img){
+    if(img){rd.imageData=img.data;rd.imageMime=img.mime}
+    driveData=JSON.stringify(rd);
+    attemptDriveSubmit();
+  });
+}
+
+/* Nén ảnh: tối đa 1400px chiều rộng, JPEG nền trắng (biểu đồ PNG trong suốt không bị đen) */
+function compressImg(dataUrl,cb){
+  if(!dataUrl||String(dataUrl).indexOf('data:image')!==0){cb(null);return}
+  var done=false;
+  function fin(v){if(!done){done=true;cb(v)}}
+  setTimeout(function(){fin(null)},5000);
+  try{
+    var im=new Image();
+    im.onload=function(){
+      try{
+        var w=im.naturalWidth,h=im.naturalHeight,max=1400;
+        if(w>max){h=Math.round(h*max/w);w=max}
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+        var out=c.toDataURL('image/jpeg',0.85);
+        fin({data:out.split(',')[1],mime:'image/jpeg'});
+      }catch(e){fin(null)}
+    };
+    im.onerror=function(){fin(null)};
+    im.src=dataUrl;
+  }catch(e){fin(null)}
 }
 
 function attemptDriveSubmit(){
