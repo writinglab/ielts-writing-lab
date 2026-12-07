@@ -267,10 +267,28 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
 .ex-prompt-text{font-size:15px;line-height:1.85;color:#1F2937}
 .exam-right{background:#fff}
 .ex-essay-area{background:#fff}
-.ex-essay-area textarea{font-family:'Lora',Georgia,serif;font-size:16px;line-height:1.8;color:#111827;padding:24px 30px;background-image:linear-gradient(90deg,transparent 0 22px,#FBEAEA 22px 23px,transparent 23px)}
+/* Khung viết: chữ chạy hết bề ngang (Jenny không muốn giới hạn độ dài dòng) */
+.ex-essay-area textarea{font-family:var(--ef,'Lora',Georgia,serif);font-size:16px;line-height:1.85;color:#111827;padding:28px 32px;background-image:none}
+.mobile-mode .ex-essay-area textarea{padding:20px 18px}
+/* Đề bài trình bày như đề thi thật */
+.pq-head{font-size:14px;line-height:1.7;color:#374151;margin-bottom:14px}
+.pq-head b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:1.6px;color:var(--ink);margin-bottom:6px}
+.pq-head:empty,.pq-foot:empty,.pq-box:empty{display:none}
+.ex-prompt-text.pq-box{border:1.5px solid var(--ink);border-radius:4px;padding:18px 20px;font-weight:600;color:#111827;background:#FCFCFD}
+.pq-foot{font-size:14px;line-height:1.7;color:#374151;margin:14px 0 18px}
+/* Chọn font khi viết */
+.fpick{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.3px;color:#8B95A5}
+.fpick select{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 26px 3px 8px;background-position:right 8px center;cursor:pointer}
+/* Nút Submit: trắng trên nền header, để màu đỏ chỉ dành cho vi phạm */
+.btn-sub{background:#fff;color:var(--ink);font-weight:700}
+.btn-sub:hover{background:#E6EAF0}
+@media(max-width:600px){.fpick{font-size:0;gap:0}#timeBottom{display:none}}
 .ex-bottom-bar{background:#F7F8FA;border-top:1px solid var(--line);height:38px}
 .ex-bottom-bar span{font-family:var(--mono);font-size:11.5px!important;letter-spacing:.3px}
 .bg-b{background:#EEF1F5;color:var(--ink2)}
+/* Ô đếm chữ: màu trung tính, nền tự đầy dần theo số chữ, đủ thì xanh */
+.bg-wc{background:linear-gradient(90deg,#DCE2EA var(--p,0%),#F1F3F6 var(--p,0%));color:var(--ink2);border:1px solid var(--line)}
+.bg-wc.done{background:#DCFCE7;color:var(--ok);border-color:#BBF7D0}
 .bg-g{background:#DCFCE7;color:var(--ok)}
 .bg-r{background:#FDECEC;color:#C53030}
 #wcBg,#wcBgSingle{font-family:var(--mono);font-size:11.5px}
@@ -346,7 +364,7 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
     </div>
     <div class="cm-btns">
       <button class="btn btn-s" onclick="closeSubmitBox()">Keep writing</button>
-      <button class="btn btn-d" onclick="closeSubmitBox();doSubmit()">Submit now</button>
+      <button class="btn btn-p" onclick="closeSubmitBox();doSubmit()">Submit now</button>
     </div>
   </div>
 </div>
@@ -504,7 +522,7 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
       <span id="autoSaveInd" style="font-size:11px;opacity:.7;display:flex;align-items:center"><span class="autosave-dot saved"></span>Saved</span>
       <span id="vBdg" class="bg bg-v hidden">⚠ <span id="vCntH">0</span> violation(s)</span>
       <div class="td"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span class="tt" id="clock">20:00</span></div>
-      <button class="btn btn-d" onclick="askSubmit()" style="padding:8px 18px;font-size:13px">Submit</button>
+      <button class="btn btn-sub" onclick="askSubmit()" style="padding:8px 18px;font-size:13px">Submit</button>
     </div>
   </div>
   <div class="tbar"><div class="tfill" id="tFill" style="width:100%;background:#2D6A4F"></div></div>
@@ -525,6 +543,9 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
       </div>
       <!-- Prompt: Task 1 -->
       <div class="ex-prompt-area ftc on" id="promptArea1">
+        <div class="pq-head" id="pqHead1"></div>
+        <div class="ex-prompt-text pq-box" id="exPrompt"></div>
+        <div class="pq-foot" id="pqFoot1"></div>
         <div id="exZoomBar" class="zoom-bar hidden">
           <button class="zoom-btn" onclick="zoomImg(-1)">−</button>
           <span class="zoom-label" id="zoomLbl">100%</span>
@@ -535,11 +556,12 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
         <div id="exImgBox" class="ex-prompt-img hidden">
           <img id="exImgEl" src="" alt="Task image" onclick="openZoom()">
         </div>
-        <div class="ex-prompt-text" id="exPrompt"></div>
       </div>
       <!-- Prompt: Task 2 (Full Test only) -->
       <div class="ex-prompt-area ftc" id="promptArea2">
-        <div class="ex-prompt-text" id="exPrompt2"></div>
+        <div class="pq-head" id="pqHead2"></div>
+        <div class="ex-prompt-text pq-box" id="exPrompt2"></div>
+        <div class="pq-foot" id="pqFoot2"></div>
       </div>
     </div>
 
@@ -572,6 +594,15 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
       </div>
       <div class="ex-bottom-bar">
         <span style="font-size:12px;color:#8B95A5" id="wcBottom">Word count: 0</span>
+        <label class="fpick">Font
+          <select id="fontPick" onchange="setEssayFont(this.value)">
+            <option value="lora">Lora</option>
+            <option value="georgia">Georgia</option>
+            <option value="times">Times New Roman</option>
+            <option value="arial">Arial</option>
+            <option value="verdana">Verdana</option>
+          </select>
+        </label>
         <span style="font-size:12px;color:#8B95A5" id="timeBottom">Time remaining: 20:00</span>
       </div>
     </div>
@@ -965,6 +996,7 @@ function recoverSession(){
     $('essayTA').value=S.essay;$('essayTA').style.display='block';
     $('essayTA2').style.display='none';
   }
+  decoratePrompts();
 
   if(S.img){
     $('exImgEl').src=S.img;$('exImgEl').style.width='100%';
@@ -1290,6 +1322,7 @@ function beginExam(mins){
     $('promptArea1').className='ex-prompt-area ftc on';
     $('promptArea2').className='ex-prompt-area ftc';
   }
+  decoratePrompts();
 
   if(S.img){
     $('exImgEl').src=S.img;
@@ -1428,6 +1461,32 @@ guardTA($('essayTA'));guardTA($('essayTA2'));
 /* Đồng bộ độ dài ban đầu khi bài được đổ vào bằng code (bắt đầu thi, khôi phục, đổi tab) */
 function syncLens(){$('essayTA')._len=$('essayTA').value.length;$('essayTA2')._len=$('essayTA2').value.length}
 
+/* ═══ ĐỀ BÀI KIỂU ĐỀ THI THẬT ═══
+   Thêm dòng "You should spend about…" và "Write at least…" quanh khung đề.
+   Đề dán vào đã có sẵn câu đó thì không thêm lần nữa. */
+function decoratePrompts(){
+  var full=S.task==='full';
+  function one(n,taskNo,txt){
+    var mins=taskNo===1?20:40,words=taskNo===1?150:250;
+    var hasSpend=/you should spend/i.test(txt||''),hasWrite=/write at least/i.test(txt||'');
+    $('pqHead'+n).innerHTML='<b>WRITING TASK '+taskNo+'</b>'+(hasSpend?'':'You should spend about '+mins+' minutes on this task.');
+    $('pqFoot'+n).textContent=hasWrite?'':'Write at least '+words+' words.';
+  }
+  one(1,full||S.task==='task1'?1:2,S.prompt);
+  if(full)one(2,2,S.prompt2);else{$('pqHead2').innerHTML='';$('pqFoot2').textContent=''}
+}
+
+/* ═══ CHỌN FONT KHI VIẾT (lưu lại cho lần sau) ═══ */
+var EFONTS={lora:"'Lora',Georgia,serif",georgia:"Georgia,'Times New Roman',serif",times:"'Times New Roman',Times,serif",arial:"Arial,'Helvetica Neue',sans-serif",verdana:"Verdana,Geneva,sans-serif"};
+function setEssayFont(k){
+  if(!EFONTS[k])k='lora';
+  document.querySelector('.ex-essay-area').style.setProperty('--ef',EFONTS[k]);
+  $('fontPick').value=k;
+  try{localStorage.setItem('wl_font',k)}catch(e){}
+  if(S.run){var ta=activeTab===2?$('essayTA2'):$('essayTA');if(ta.style.display!=='none')ta.focus()}
+}
+(function(){var k='lora';try{k=localStorage.getItem('wl_font')||'lora'}catch(e){}setEssayFont(k)})();
+
 /* ═══ CON TRỎ MƯỢT KHI GÕ (kiểu Word) ═══
    Ẩn con trỏ gốc, vẽ một con trỏ riêng trượt êm tới vị trí mới.
    Chỉ bật trên máy có chuột; điện thoại/tablet giữ con trỏ gốc. */
@@ -1507,13 +1566,13 @@ function updWC(){
     min=activeTab===1?150:250;
     var b=$('wcBg');
     b.textContent=(activeTab===1?'T1: ':'T2: ')+w+' / '+min+' words';
-    b.className='bg '+(w>=min?'bg-g':w>0?'bg-r':'bg-b');
+    b.className='bg bg-wc'+(w>=min?' done':'');b.style.setProperty('--p',Math.min(100,w/min*100)+'%');
     $('wcBottom').textContent=(activeTab===1?'Task 1: ':'Task 2: ')+w+(w>=min?' ✓':'');
   } else {
     var tk=TK[S.task];w=wc(S.essay);min=tk.w;
     var b=$('wcBgSingle');
     b.textContent=w+' / '+min+' words';
-    b.className='bg '+(w>=min?'bg-g':w>0?'bg-r':'bg-b');
+    b.className='bg bg-wc'+(w>=min?' done':'');b.style.setProperty('--p',Math.min(100,w/min*100)+'%');
     $('wcBottom').textContent='Word count: '+w+(w>=min?' ✓':'');
   }
 }
